@@ -14,7 +14,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
   if (user) redirect(HOME[user.role]);
   return (
     <DoorPage title="Create your account" intro="For customers. Delivery staff get their login from the owner." after={<p>Already have an account? <Link className="font-semibold underline" href="/login">Log in</Link></p>}>
-      {isDemo() && <Note tone="marigold" className="mb-5">This is a demo. Anyone can see what is entered here, so do not use your real name or number.</Note>}
+      {isDemo() && <Note tone="marigold" className="mb-5">This is a demo. It starts again every night, and anyone can see it, so do not use your real name or number.</Note>}
       <RegisterForm next={safeNext(q.next)} referral={q.code?.slice(0, 12)} />
     </DoorPage>
   );

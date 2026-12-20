@@ -81,14 +81,14 @@ async function write(db: DB) {
     people.push({ user, addressId: a.id, snap });
   }
 
-  /* Five weeks of finished orders, priced by the same rules as real ones. */
+  /* Two months of finished orders, priced by the same rules as real ones. */
   const s = await getSettings(db);
   const list = await db.select().from(services).orderBy(asc(services.id));
   const rates: Rates = { expressPercent: s.expressPercent, deliveryFee: s.deliveryFee, freeDeliveryAbove: s.freeDeliveryAbove, taxRate: s.taxRate, pointValue: s.pointValue, memberPercent: 0, memberFreeDelivery: false, coupon: null };
   const batch = { orders: [] as (typeof orders.$inferInsert)[], items: [] as { x: number; v: Omit<typeof orderItems.$inferInsert, "orderId"> }[] };
   const meta: { who: number; placed: string; home: string; cancelled: boolean }[] = [];
   const perDay: Record<string, number> = {};
-  for (let ago = 36; ago >= 3; ago--) {
+  for (let ago = 62; ago >= 3; ago--) {
     const placed = addDays(day, -ago);
     const busy = [0, 6].includes(new Date(`${placed}T00:00:00Z`).getUTCDay()) ? 3 : 1;
     for (let n = busy + Math.floor(rnd() * 2.4); n > 0; n--) {
@@ -144,7 +144,7 @@ async function write(db: DB) {
     const rows = [cash && { kind: "handover" as const, amount: cash, note: "Weekly cash" }, pay && { kind: "payout" as const, amount: pay, note: "Paid by bank transfer" }].filter((x) => !!x);
     if (rows.length) await db.insert(staffLedger).values(rows.map((x) => ({ ...x, staffId: r.id, recordedBy: owner.id, createdAt: at(month, 19) })));
   }
-  await db.insert(expenses).values(([["Detergent and softener", 420_000, 30], ["Electricity", 680_000, 24], ["Packing covers", 95_000, 22], ["Fuel", 160_000, 18], ["Machine service", 250_000, 13], ["Detergent and softener", 380_000, 9], ["Fuel", 145_000, 5], ["Water tanker", 120_000, 3]] as const)
+  await db.insert(expenses).values(([["Detergent and softener", 390_000, 58], ["Electricity", 640_000, 52], ["Fuel", 150_000, 46], ["Packing covers", 90_000, 40], ["Fuel", 140_000, 34], ["Detergent and softener", 420_000, 29], ["Electricity", 680_000, 24], ["Packing covers", 95_000, 22], ["Fuel", 160_000, 18], ["Machine service", 250_000, 13], ["Detergent and softener", 380_000, 9], ["Fuel", 145_000, 5], ["Water tanker", 120_000, 3]] as const)
     .map(([category, amount, ago]) => ({ category, amount, spentOn: addDays(day, -ago), note: "" })));
   const firstStart = at(addDays(day, -12), 10);
   await db.insert(memberships).values({ userId: people[2].user.id, planId: planRows[1].id, status: "active", startsAt: firstStart, endsAt: new Date(firstStart.getTime() + 30 * 86_400_000), createdAt: firstStart });

@@ -26,7 +26,7 @@
   --green-soft: #d9f2e7;
   --red: #b4233c;
   --red-soft: #fbe3e7;
-  --glass: rgb(255 255 255 / 0.72);
+  --glass: rgb(255 255 255 / 0.88);
   --shade: 15 29 69;
   color-scheme: light;
 }
@@ -50,7 +50,7 @@
   --green-soft: #133f3a;
   --red: #ff9cab;
   --red-soft: #4a1c35;
-  --glass: rgb(18 28 67 / 0.74);
+  --glass: rgb(18 28 67 / 0.9);
   --shade: 2 6 22;
   color-scheme: dark;
 }

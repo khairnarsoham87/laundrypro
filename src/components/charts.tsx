@@ -30,7 +30,7 @@ export function TrendChart({ data, money, label, height = 220 }: { data: Point[]
     return () => ro.disconnect();
   }, []);
 
-  const pad = { l: money ? 52 : 34, r: 12, t: 14, b: 28 };
+  const pad = { l: money ? 52 : 34, r: 22, t: 14, b: 28 };
   const w = Math.max(120, width - pad.l - pad.r), h = height - pad.t - pad.b;
   const { top, ticks } = scale(Math.max(0, ...data.map((d) => d.value)), !money);
   const band = w / data.length;

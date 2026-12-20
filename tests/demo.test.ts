@@ -10,7 +10,7 @@ it("fills the demo, adds up in the reports, and can be repeated", async () => {
   const db = await openLocal();
   await fillDemo(db);
   await fillDemo(db);
-  const r = await report(db, readRange({}, 40));
+  const r = await report(db, readRange({}, 70));
   expect(r.series.reduce((a, d) => a + d.revenue, 0)).toBe(r.now.revenue);
   expect(r.methods.reduce((a, m) => a + m.net, 0)).toBe(r.now.revenue);
   expect(r.now.orders).toBe((await db.select().from(orders)).length);

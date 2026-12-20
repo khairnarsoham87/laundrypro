@@ -15,7 +15,7 @@ export async function PanelFrame({ user, children }: { user: { id: number; name:
   ]);
   return (
     <Shell role={user.role} name={user.name} business={s.businessName} unread={n} last={last?.id ?? 0}
-      notice={isDemo() ? <p className="bg-stitch-soft px-4 py-2 text-center text-[0.95rem] text-stitch-text">This is a demo. Anyone with the link can see what is entered here, so do not use real details.</p> : null}>
+      notice={isDemo() ? <p className="bg-stitch-soft px-4 py-2 text-center text-[0.95rem] text-stitch-text">This is a demo that starts again every night. Anyone with the link can see it, so do not enter real details.</p> : null}>
       {children}
     </Shell>
   );

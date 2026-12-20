@@ -6,7 +6,7 @@ import { addStaffAction, assignAction, checkPaymentAction, readyAction, recordPa
 import type { OrderStatus, PayMethod } from "@/db/schema";
 import { rupees } from "@/lib/money";
 import { ActionButton, Modal, SpecForm, Spinner, useAct, type FieldSpec } from "./forms";
-import { Badge, Button, inputClass, Note, type Look } from "./ui";
+import { Badge, Button, Note, type Look } from "./ui";
 
 export type Rider = { id: number; name: string; area: string; available: boolean; open: number };
 

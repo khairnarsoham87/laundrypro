@@ -35,10 +35,9 @@ const NAV: Record<Role, { main: Item[]; tabs: Item[] }> = {
 
 /** Checks for news while the screen is open, and refreshes what is on it. */
 function useNews(unread: number, last: number) {
-  const [count, setCount] = useState(unread);
+  const [live, setLive] = useState({ from: unread, count: unread });
   const seen = useRef(last);
   const router = useRouter();
-  useEffect(() => { setCount(unread); }, [unread]);
   useEffect(() => {
     let stopped = false;
     const look = async () => {
@@ -48,7 +47,7 @@ function useNews(unread: number, last: number) {
         if (stopped) return;
         if (res.status === 401) { router.refresh(); return; }
         const d: { unread: number; last: { id: number; title: string; body: string; url: string } | null } = await res.json();
-        setCount(d.unread);
+        setLive({ from: unread, count: d.unread });
         if (d.last && d.last.id > seen.current) {
           seen.current = d.last.id;
           const { title, body, url } = d.last;
@@ -60,8 +59,9 @@ function useNews(unread: number, last: number) {
     const timer = setInterval(look, 10_000);
     document.addEventListener("visibilitychange", look);
     return () => { stopped = true; clearInterval(timer); document.removeEventListener("visibilitychange", look); };
-  }, [router]);
-  return count;
+  }, [router, unread]);
+  // A fresh page brings its own number, which is newer than the last look.
+  return live.from === unread ? live.count : unread;
 }
 
 export function Shell({ role, name, business, unread, last, notice, children }: { role: Role; name: string; business: string; unread: number; last: number; notice?: ReactNode; children: ReactNode }) {
