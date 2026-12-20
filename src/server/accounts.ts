@@ -30,7 +30,7 @@ const code = () => Array.from({ length: 6 }, () => "ABCDEFGHJKMNPQRSTUVWXYZ23456
 async function insertUser(db: DB, v: { role: Role; name: string; phone: string; email?: string; password: string; referredBy?: number; mustChangePassword?: boolean; demo?: boolean }) {
   const name = v.name.trim();
   if (name.length < 2) throw new UserError("Enter the full name.");
-  const phone = cleanPhone(v.phone);
+  const phone = v.demo ? v.phone : cleanPhone(v.phone);
   checkPassword(v.password);
   const [row] = await db.insert(users).values({
     role: v.role, name: name.slice(0, 80), phone, email: v.email?.trim().slice(0, 120) || null, passwordHash: await bcrypt.hash(v.password, 10),
@@ -76,6 +76,11 @@ async function countTry(db: DB, key: string) {
     },
   }).returning();
   return row.count;
+}
+
+/** Slows down someone who sends the same form again and again. */
+export async function limit(db: DB, key: string, max: number) {
+  if ((await countTry(db, key)) > max) throw new UserError(`Too many tries. Wait ${LOCK_MINUTES} minutes, then try again.`);
 }
 
 export async function login(db: DB, v: { phone: string; password: string }) {

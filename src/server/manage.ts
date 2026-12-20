@@ -1,6 +1,6 @@
 import { and, count, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
-import { addresses, categories, coupons, expenses, notifications, plans, reviews, services, tickets, ticketMessages } from "@/db/schema";
+import { addresses, categories, coupons, expenses, notifications, plans, reviews, services, tickets, ticketMessages, users } from "@/db/schema";
 import { isDay } from "@/lib/dates";
 import { allow, log, need, notify, owners, tx, UserError, type Ctx } from "./ctx";
 
@@ -181,11 +181,12 @@ export async function replyTicket(ctx: Ctx, ticketId: number, message: string) {
   await tx(ctx, async (c) => {
     const [found] = await c.db.select().from(tickets).where(eq(tickets.id, ticketId));
     const t = need(found);
+    const [person] = await c.db.select({ role: users.role }).from(users).where(eq(users.id, t.userId));
     const owner = c.actor.role === "owner";
     if (!owner && t.userId !== c.actor.id) need(null);
     await c.db.insert(ticketMessages).values({ ticketId, senderId: c.actor.id, body });
     await c.db.update(tickets).set({ status: owner ? "answered" : "open", updatedAt: new Date() }).where(eq(tickets.id, ticketId));
-    if (owner) await notify(c, t.userId, { title: "The laundry replied", body: body.slice(0, 100), url: `/app/help/${t.id}` });
+    if (owner) await notify(c, t.userId, { title: "The laundry replied", body: body.slice(0, 100), url: `/${person.role === "delivery" ? "rider" : "app"}/help/${t.id}` });
     else await notify(c, await owners(c), { title: `${c.actor.name} replied`, body: body.slice(0, 100), url: `/owner/support/${t.id}` });
   });
 }

@@ -272,6 +272,9 @@ CREATE TABLE "laundry"."tasks" (
 	"reason" text,
 	"cash" integer DEFAULT 0 NOT NULL,
 	"earning" integer DEFAULT 0 NOT NULL,
+	"lat" text,
+	"lng" text,
+	"located_at" timestamp with time zone,
 	"accepted_at" timestamp with time zone,
 	"done_at" timestamp with time zone,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL

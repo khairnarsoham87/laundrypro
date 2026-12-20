@@ -109,7 +109,15 @@ export async function startTrip(ctx: Ctx, taskId: number) {
 
 async function closeTask(c: Ctx, taskId: number, cash = 0) {
   const [me] = await c.db.select().from(staff).where(eq(staff.userId, c.actor.id));
-  await c.db.update(tasks).set({ status: "done", doneAt: new Date(), earning: me?.perTrip ?? 0, cash }).where(eq(tasks.id, taskId));
+  await c.db.update(tasks).set({ status: "done", doneAt: new Date(), earning: me?.perTrip ?? 0, cash, lat: null, lng: null, locatedAt: null }).where(eq(tasks.id, taskId));
+}
+
+/** The customer sees how far away the trip is. Works only during a trip, and only for the rider's own task. */
+export async function shareLocation(ctx: Ctx, taskId: number, lat: number, lng: number) {
+  allow(ctx, "delivery");
+  if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) return;
+  await ctx.db.update(tasks).set({ lat: lat.toFixed(5), lng: lng.toFixed(5), locatedAt: new Date() })
+    .where(and(eq(tasks.id, taskId), eq(tasks.staffId, ctx.actor.id), eq(tasks.status, "on_way")));
 }
 
 export async function confirmPickup(ctx: Ctx, v: { taskId: number; items: { id: number; qty: number }[]; photos: string[] }) {

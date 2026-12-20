@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Neel: the ultramarine bluing used to brighten white clothes.
+ * linen = page, sheet = surfaces, ink = text, neel = the one action colour, stitch = thread, used sparingly.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --linen: #f3f6fc;
+  --sheet: #ffffff;
+  --sheet-2: #eaf0fb;
+  --line: #d6dff0;
+  --line-strong: #8593b8;
+  --ink: #0f1d45;
+  --ink-2: #4d5b84;
+  --neel: #2142c7;
+  --neel-hover: #1a35a3;
+  --neel-text: #2142c7;
+  --on-neel: #ffffff;
+  --steam: #dfe8fc;
+  --stitch: #e39a26;
+  --stitch-soft: #fdf0d8;
+  --stitch-text: #835100;
+  --green: #12704f;
+  --green-soft: #d9f2e7;
+  --red: #b4233c;
+  --red-soft: #fbe3e7;
+  --glass: rgb(255 255 255 / 0.72);
+  --shade: 15 29 69;
+  color-scheme: light;
+}
+.dark {
+  --linen: #0a1230;
+  --sheet: #121c43;
+  --sheet-2: #1a2654;
+  --line: #283767;
+  --line-strong: #7c8cc0;
+  --ink: #ecf1ff;
+  --ink-2: #a9b7de;
+  --neel: #4263ea;
+  --neel-hover: #5575f5;
+  --neel-text: #9db3ff;
+  --on-neel: #ffffff;
+  --steam: #203067;
+  --stitch: #f2b44c;
+  --stitch-soft: #40331a;
+  --stitch-text: #f7cb80;
+  --green: #5fd3a7;
+  --green-soft: #133f3a;
+  --red: #ff9cab;
+  --red-soft: #4a1c35;
+  --glass: rgb(18 28 67 / 0.74);
+  --shade: 2 6 22;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-linen: var(--linen);
+  --color-sheet: var(--sheet);
+  --color-sheet-2: var(--sheet-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-neel: var(--neel);
+  --color-neel-hover: var(--neel-hover);
+  --color-neel-text: var(--neel-text);
+  --color-on-neel: var(--on-neel);
+  --color-steam: var(--steam);
+  --color-stitch: var(--stitch);
+  --color-stitch-soft: var(--stitch-soft);
+  --color-stitch-text: var(--stitch-text);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --shadow-sheet: 0 1px 2px rgb(var(--shade) / 0.06), 0 8px 24px -12px rgb(var(--shade) / 0.18);
+  --shadow-lift: 0 2px 4px rgb(var(--shade) / 0.08), 0 28px 60px -24px rgb(var(--shade) / 0.45);
+  --ease-cloth: cubic-bezier(0.22, 0.9, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--linen); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.15; font-weight: 600; }
+  p { text-wrap: pretty; }
+  button, [role="button"], summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--neel-text); outline-offset: 2px; }
+  ::selection { background: var(--steam); }
+  input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+  dialog { color: inherit; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* One family, two voices: wide for headlines, narrow for what is printed on a tag. */
+  .wide { font-stretch: 125%; letter-spacing: -0.02em; }
+  .narrow { font-stretch: 80%; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow-sheet); }
+  .glass { background: var(--glass); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); }
+
+  /* The laundry tag: a punched hole, a cut corner on each side, and a stitched edge. */
+  .tag { position: relative; background: var(--sheet); color: var(--ink); border-radius: 1.75rem 1.75rem 0.5rem 0.5rem; box-shadow: var(--shadow-lift); }
+  .tag::before { content: ""; position: absolute; inset: 0.6rem; border: 2px dashed var(--stitch); border-radius: 1.25rem 1.25rem 0.25rem 0.25rem; pointer-events: none; opacity: 0.8; }
+  .tag-hole { width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--linen); box-shadow: inset 0 2px 4px rgb(var(--shade) / 0.35), 0 0 0 3px var(--steam); }
+
+  .neel-water { background: radial-gradient(120% 90% at 85% 0%, #3e63f2 0%, transparent 60%), radial-gradient(90% 80% at 0% 100%, #0c1a5c 0%, transparent 65%), #1a35a3; color: #fff; }
+
+  .skeleton { border-radius: 0.5rem; background: linear-gradient(100deg, var(--sheet-2) 35%, var(--steam) 50%, var(--sheet-2) 65%); background-size: 220% 100%; animation: steam 1.4s linear infinite; }
 }
+
+@utility scroll-hide { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+@keyframes steam { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+@keyframes drop { from { transform: translate(var(--x), var(--y)) scale(0.02); opacity: 1; } to { transform: none; opacity: var(--o, 0.9); } }
+@keyframes hang { 0% { transform: rotate(-7deg) translateY(-14px); opacity: 0; } 55% { transform: rotate(2.5deg); opacity: 1; } 100% { transform: rotate(0); } }
+@keyframes rise { from { transform: translateY(14px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes veil { from { opacity: 0; } to { opacity: 1; } }
+@keyframes draw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+@keyframes tub { 0%, 100% { transform: translateX(-1.2px); } 50% { transform: translateX(1.2px); } }
+
+.drop { animation: drop 2.6s var(--ease-cloth) both; }
+.hang { transform-origin: 50% 0; animation: hang 1.1s 0.35s var(--ease-cloth) both; }
+dialog[open] { animation: rise 0.28s var(--ease-cloth); }
+dialog[open]::backdrop { animation: veil 0.2s ease-out; background: rgb(var(--shade) / 0.5); backdrop-filter: blur(3px); }
+.page-in { animation: veil 0.25s ease-out; }
+.draw { stroke-dasharray: 60; animation: draw 0.7s var(--ease-cloth) both; }
+.tub-wave { animation: tub 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media print { .no-print { display: none !important; } body { background: #fff; } }

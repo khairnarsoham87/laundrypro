@@ -171,6 +171,10 @@ export const tasks = laundry.table("tasks", {
   reason: text("reason"),
   cash: integer("cash").notNull().default(0),
   earning: integer("earning").notNull().default(0),
+  /** Where the delivery person is during a trip. Cleared when the trip ends. */
+  lat: text("lat"),
+  lng: text("lng"),
+  locatedAt: at("located_at"),
   acceptedAt: at("accepted_at"),
   doneAt: at("done_at"),
   createdAt: created(),

@@ -1,5 +1,5 @@
 {
-  "id": "2bc021d2-a99d-4a4d-9cf3-e81bfd5f471d",
+  "id": "51d12c74-ed7e-4916-bccd-7dec21d3a32d",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -2275,6 +2275,24 @@
           "primaryKey": false,
           "notNull": true,
           "default": 0
+        },
+        "lat": {
+          "name": "lat",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lng": {
+          "name": "lng",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "located_at": {
+          "name": "located_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
         },
         "accepted_at": {
           "name": "accepted_at",
