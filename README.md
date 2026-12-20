@@ -3,8 +3,8 @@
 A complete laundry management system with three panels: **Owner**, **Customer** and **Delivery Boy**.
 One website, one Android app, one database.
 
-**Live demo:** LIVE_URL (tap Customer, Owner or Delivery Boy, no password needed)
-**Android app:** LIVE_URL/install
+**Live demo:** https://laundrypro-beta.vercel.app (tap Customer, Owner or Delivery Boy, no password needed)
+**Android app:** https://laundrypro-beta.vercel.app/install
 
 The demo uses sample data and starts again every night. Do not enter real details there.
 
@@ -40,7 +40,7 @@ Light and dark mode, phone to desktop, notifications, and an installable app.
 You need [Node.js](https://nodejs.org) 22 or newer. You do not need to install a database.
 
 ```bash
-git clone REPO_URL.git
+git clone https://github.com/khairnarsoham87/laundrypro.git
 cd laundrypro
 npm install
 npm run dev
@@ -69,7 +69,7 @@ Any host that runs Next.js and any Postgres database will do. With [Vercel](http
 | `SETUP_CODE` | Yes | A long random text that you type once on `/setup` |
 | `CRON_SECRET` | Yes | A long random text that protects the daily job |
 | `DATABASE_CA` | Recommended | The database's CA certificate, to check that the connection is genuine |
-| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | For notifications | Make the keys with `npx web-push generate-vapid-keys`. The subject is `mailto:` and your email |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | For notifications | Make the keys with `npx web-push generate-vapid-keys`. The subject is your site address, or `mailto:` and an email |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | For cards | From your Razorpay account. Without them, customers pay by cash or UPI |
 | `DEMO_MODE` | No | `1` gives everyone one-tap logins. **Never set it for a real business** |
 
