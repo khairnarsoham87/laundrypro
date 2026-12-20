@@ -1,0 +1,23 @@
+plugins { id "com.android.application" }
+
+def siteHost = project.property("siteHost")
+
+android {
+    namespace "io.github.khairnarsoham87.laundrypro"
+    compileSdk 36
+    defaultConfig {
+        applicationId "io.github.khairnarsoham87.laundrypro"
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+        manifestPlaceholders = [siteHost: siteHost]
+        resValue "string", "site_url", "https://${siteHost}/open"
+        resValue "string", "asset_statements", "[{ \\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": { \\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://${siteHost}\\\" } }]"
+    }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt") } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
+
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.8.0" }

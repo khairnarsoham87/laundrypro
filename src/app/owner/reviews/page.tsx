@@ -30,7 +30,7 @@ export default async function Reviews({ searchParams }: { searchParams: Promise<
           <Panel>
             {list.length ? <ul className="divide-y divide-line">{list.map(({ r, name, number, rider: staffName }) => (
               <li key={r.orderId} className="py-4">
-                <div className="flex flex-wrap items-center justify-between gap-2"><div className="flex items-center gap-3"><Stars value={r.rating} /><span className="font-medium">{name}</span></div><Link className="num text-neel-text hover:underline" href={`/owner/orders/${r.orderId}`}>{number}</Link></div>
+                <div className="flex flex-wrap items-center justify-between gap-2"><div className="flex items-center gap-3"><Stars value={r.rating} /><span className="font-medium">{name}</span></div><Link className="num link" href={`/owner/orders/${r.orderId}`}>{number}</Link></div>
                 {r.comment && <p className="mt-1.5">{r.comment}</p>}
                 <p className="num mt-1 text-[0.95rem] text-ink-2">{fmtDate(r.createdAt)}{r.staffRating && staffName && `. ${staffName}: ${r.staffRating} of 5`}</p>
                 {r.reply && <p className="mt-2 border-l-2 border-dashed border-stitch pl-4 text-ink-2">{r.reply}</p>}

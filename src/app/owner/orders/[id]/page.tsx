@@ -41,7 +41,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
       )}
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_23rem]">
         <div className="grid min-w-0 gap-5">
-          <Panel title="Bill" action={<a className="inline-flex min-h-11 items-center text-neel-text hover:underline" href={`/api/invoice/${o.id}`}>Download {o.weighed ? "invoice" : "estimate"}</a>}>
+          <Panel title="Bill" action={<a className="inline-flex min-h-11 items-center link" href={`/api/invoice/${o.id}`}>Download {o.weighed ? "invoice" : "estimate"}</a>}>
             <ItemsBill order={o} items={f.items} />
             {CAN_REWEIGH.includes(o.status) && <div className="mt-4"><ReweighButton orderId={o.id} items={f.items.map((i) => ({ id: i.id, name: i.name, unit: i.unit, qty: i.actualQty ?? i.qty }))} /></div>}
           </Panel>
@@ -66,9 +66,9 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           {f.photos.length > 0 && <Panel title="Photos"><PhotoStrip photos={f.photos} /></Panel>}
           <Panel title="What happened"><Timeline events={f.events} /></Panel>
         </div>
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5">
           <Panel title="Customer">
-            <p className="text-lg font-medium"><Link href={`/owner/customers/${f.customer.id}`} className="text-neel-text hover:underline">{f.customer.name}</Link></p>
+            <p className="text-lg font-medium"><Link href={`/owner/customers/${f.customer.id}`} className="link">{f.customer.name}</Link></p>
             <p className="num text-ink-2">{f.customer.phone}</p>
             <p className="mt-3">{o.address.line1}</p><p className="text-ink-2">{o.address.landmark && `${o.address.landmark}, `}{o.address.city} {o.address.pincode}</p>
             <div className="mt-4 flex flex-wrap gap-2"><a className={buttonClass("soft")} href={`tel:${f.customer.phone}`}>Call</a><a className={buttonClass("soft")} target="_blank" rel="noreferrer" href={mapLink(o.address, false)}>Map</a></div>
@@ -77,7 +77,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
             ["Pickup", <>{fmtDay(o.pickupDate)}<br />{slotLabel(o.pickupSlot)}</>], ["Delivery", <>{fmtDay(o.deliveryDate)}<br />{slotLabel(o.deliverySlot)}</>], ["Wants to pay by", METHOD[o.payMethod]], ["Booked", fmtStamp(o.createdAt)], !!o.notes && ["Note", o.notes],
           ]} /></Panel>
           {f.trips.length > 0 && <Panel title="Trips"><ul className="divide-y divide-line">{f.trips.map(({ task: t, name }) => <li key={t.id} className="flex items-baseline justify-between gap-3 py-2"><span><Link href={`/owner/staff/${t.staffId}`} className="hover:underline">{name}</Link><span className="block text-[0.95rem] text-ink-2">{t.kind === "pickup" ? "Pickup" : "Delivery"}{t.reason && `: ${t.reason}`}</span></span><Badge tone={t.status === "done" ? "green" : t.status === "rejected" ? "red" : t.status === "cancelled" ? "grey" : "neel"}>{t.status === "assigned" ? "Not answered" : TASK_LABEL[t.status]}</Badge></li>)}</ul></Panel>}
-          {f.review && <Panel title="Review"><Stars value={f.review.rating} /><p className="mt-1">{f.review.comment}</p><Link href="/owner/reviews" className="mt-2 inline-block text-neel-text hover:underline">Reply on the reviews page</Link></Panel>}
+          {f.review && <Panel title="Review"><Stars value={f.review.rating} /><p className="mt-1">{f.review.comment}</p><Link href="/owner/reviews" className="mt-2 inline-block link">Reply on the reviews page</Link></Panel>}
           {OWNER_CAN_CANCEL.includes(o.status) && (
             <ActionButton look="danger" className="justify-self-start" action={cancelOrderAction.bind(null, o.id)} success="Order cancelled" ask={{ label: "Reason for the customer", options: ["Customer asked", "Cannot clean this item", "Address not covered"] }} confirm={{ title: "Cancel this order?", body: o.paid ? `The customer paid ${rupees(o.paid)}. You will have to send it back.` : "The customer is told, and used points go back.", yes: "Cancel order", danger: true }}>Cancel order</ActionButton>
           )}

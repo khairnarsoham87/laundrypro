@@ -44,10 +44,10 @@ export default async function Home() {
               </Panel>
             );
           })}
-          {past.length > 0 && <Panel title="Earlier orders" action={<Link className="text-neel-text hover:underline" href="/app/orders?show=past">See all</Link>}><ul className="divide-y divide-line">{past.map((o) => <OrderRow key={o.id} order={o} href={`/app/orders/${o.id}`} />)}</ul></Panel>}
+          {past.length > 0 && <Panel title="Earlier orders" action={<Link className="link" href="/app/orders?show=past">See all</Link>}><ul className="divide-y divide-line">{past.map((o) => <OrderRow key={o.id} order={o} href={`/app/orders/${o.id}`} />)}</ul></Panel>}
         </div>
-        <div className="grid gap-5">
-          <Panel title="Reward points" action={<Link className="text-neel-text hover:underline" href="/app/rewards">Details</Link>}><p className="num wide text-4xl font-semibold">{user.points}</p>{settings.pointValue > 0 && <p className="text-ink-2">worth {rupees(user.points * settings.pointValue)} on your next order</p>}</Panel>
+        <div className="grid grid-cols-1 gap-5">
+          <Panel title="Reward points" action={<Link className="link" href="/app/rewards">Details</Link>}><p className="num wide text-4xl font-semibold">{user.points}</p>{settings.pointValue > 0 && <p className="text-ink-2">worth {rupees(user.points * settings.pointValue)} on your next order</p>}</Panel>
           {offer && (
             <div className="rounded-2xl border-2 border-dashed border-stitch bg-stitch-soft p-5 text-stitch-text"><p className="wide text-xl font-semibold">{offer.code}</p><p className="mb-3">{offer.title}</p><ButtonLink look="line" href={`/app/book?coupon=${offer.code}`}>Use this offer</ButtonLink></div>
           )}

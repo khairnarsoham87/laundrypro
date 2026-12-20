@@ -42,7 +42,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<O
               const w = when(o, day);
               return (
                 <li key={o.id} className="py-4 first:pt-0">
-                  <div className="flex items-start justify-between gap-3"><div><Link href={`/owner/orders/${o.id}`} className="num inline-flex min-h-8 items-center font-semibold text-neel-text hover:underline">{o.number}</Link><p>{name}</p><a href={`tel:${phone}`} className="num text-[0.95rem] text-ink-2">{phone}</a></div><div className="text-right"><p className="num font-semibold">{rupees(o.total)}</p><PayBadge order={o} /></div></div>
+                  <div className="flex items-start justify-between gap-3"><div><Link href={`/owner/orders/${o.id}`} className="num inline-flex min-h-8 items-center font-semibold link">{o.number}</Link><p>{name}</p><a href={`tel:${phone}`} className="num text-[0.95rem] text-ink-2">{phone}</a></div><div className="text-right"><p className="num font-semibold">{rupees(o.total)}</p><PayBadge order={o} /></div></div>
                   <p className={`mt-1 text-[0.95rem] ${w.late ? "font-medium text-red" : "text-ink-2"}`}>{w.text}, {w.slot}</p>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><div className="flex gap-2"><StatusBadge status={o.status} />{o.express && <Badge tone="marigold">Express</Badge>}</div><NextStep look="soft" order={{ id: o.id, status: o.status, pincode: o.address.pincode }} riders={riders} /></div>
                 </li>
@@ -54,7 +54,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<O
               const w = when(o, day);
               return (
                 <tr key={o.id} className="hover:bg-sheet-2/60">
-                  <Td><Link href={`/owner/orders/${o.id}`} className="num font-semibold text-neel-text hover:underline">{o.number}</Link>{o.express && <Badge tone="marigold" className="ml-2">Express</Badge>}</Td>
+                  <Td><Link href={`/owner/orders/${o.id}`} className="num font-semibold link">{o.number}</Link>{o.express && <Badge tone="marigold" className="ml-2">Express</Badge>}</Td>
                   <Td><span className="block">{name}</span><span className="num text-[0.95rem] text-ink-2">{phone}, {o.address.pincode}</span></Td>
                   <Td><span className={`block ${w.late ? "font-medium text-red" : ""}`}>{w.text}</span><span className="text-[0.95rem] text-ink-2">{w.slot}</span></Td>
                   <Td><StatusBadge status={o.status} /></Td>

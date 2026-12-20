@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
 import { InstallButton } from "@/components/device";
 import { Site } from "@/components/site";
@@ -9,7 +7,7 @@ export const metadata: Metadata = { title: "Get the app" };
 const Steps = ({ list }: { list: string[] }) => <ol className="list-decimal space-y-1.5 pl-5 text-ink-2">{list.map((t) => <li key={t}>{t}</li>)}</ol>;
 
 export default function Install() {
-  const apk = existsSync(path.join(process.cwd(), "public", "download", "laundrypro.apk"));
+  const apk = process.env.HAS_APK === "1";
   return (
     <Site>
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">

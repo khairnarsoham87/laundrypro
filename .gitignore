@@ -20,3 +20,9 @@ next-env.d.ts
 *.p12
 /private/
 .claude/
+
+# Android build output
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

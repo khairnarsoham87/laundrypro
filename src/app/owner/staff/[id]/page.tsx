@@ -45,7 +45,7 @@ export default async function StaffPage({ params, searchParams }: { params: Prom
             <Pager page={n} pages={n + (trips.length > SIZE ? 1 : 0)} href={(p) => `/owner/staff/${id}?page=${p}`} />
           </Panel>
         </div>
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5">
           <Panel title="Performance"><Pairs rows={[["Today", `${st.today.pickups} pickups, ${st.today.deliveries} deliveries`], ["This month", `${st.month.trips} trips`], ["All time", `${st.done} trips`], st.acceptRate !== null && ["Accepts", `${st.acceptRate}%`], ["Rating", st.rating === null ? "None yet" : `${st.rating.toFixed(1)} from ${st.ratings}`], ["Mobile", u.phone], !!s.vehicle && ["Vehicle", s.vehicle], !!s.area && ["Covers", s.area], ["Pay for each trip", rupees(s.perTrip)]]} /></Panel>
           <Panel title="Trips in the last 7 days"><BarList empty="No trips." rows={st.series.slice(-7).reverse().map((d) => ({ label: fmtDay(d.day), value: d.trips, text: String(d.trips) }))} /></Panel>
           {ledger.length > 0 && <Panel title="Money records"><ul className="divide-y divide-line">{ledger.map((l) => <li key={l.id} className="flex items-baseline justify-between gap-3 py-2"><span>{l.kind === "handover" ? "Cash received" : "Paid to them"}<span className="num block text-[0.95rem] text-ink-2">{fmtStamp(l.createdAt)}{l.note && `, ${l.note}`}</span></span><span className="num font-semibold">{rupees(l.amount)}</span></li>)}</ul></Panel>}

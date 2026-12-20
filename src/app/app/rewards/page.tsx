@@ -13,7 +13,7 @@ export default async function Rewards() {
     <>
       <PageHead title="Rewards" />
       <div className="grid items-start gap-5 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5">
           <Tag>
             <p className="text-center">Your points</p>
             <p className="num wide text-center text-6xl font-semibold">{user.points}</p>

@@ -18,7 +18,7 @@ export default async function Staff() {
           <Table label="Delivery staff" head={["Name", "Now", { label: "Trips this month", right: true }, { label: "Average time", right: true }, { label: "Rating", right: true }, { label: "Earned this month", right: true }, { label: "Cash with them", right: true }]}>
             {list.map((s) => (
               <tr key={s.id} className="hover:bg-sheet-2/60">
-                <Td><Link href={`/owner/staff/${s.id}`} className="font-semibold text-neel-text hover:underline">{s.name}</Link><span className="num block text-[0.95rem] text-ink-2">{s.phone}{s.area && `, ${s.area}`}</span></Td>
+                <Td><Link href={`/owner/staff/${s.id}`} className="font-semibold link">{s.name}</Link><span className="num block text-[0.95rem] text-ink-2">{s.phone}{s.area && `, ${s.area}`}</span></Td>
                 <Td><Badge tone={!s.active ? "red" : !s.available ? "grey" : s.open ? "neel" : "green"}>{!s.active ? "Switched off" : !s.available ? "Off duty" : s.open ? `${s.open} open ${s.open === 1 ? "trip" : "trips"}` : "Free"}</Badge></Td>
                 <Td right>{s.trips}</Td><Td right>{s.minutes === null ? "" : `${Math.round(s.minutes)} min`}</Td><Td right>{s.rating === null ? <span className="text-ink-2">None</span> : s.rating.toFixed(1)}</Td><Td right>{rupees(s.earned)}</Td><Td right className={s.cashInHand ? "font-semibold" : "text-ink-2"}>{rupees(s.cashInHand)}</Td>
               </tr>

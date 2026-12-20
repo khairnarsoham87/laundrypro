@@ -51,10 +51,10 @@ export const Panel = ({ title, action, children, className = "", id }: { title?:
   </section>
 );
 
-export const Empty = ({ icon = "tag", title, children }: { icon?: string; title: string; children?: ReactNode }) => (
+export const Empty = ({ icon = "tag", title, children, as: Title = "p" }: { icon?: string; title: string; children?: ReactNode; as?: "p" | "h1" }) => (
   <div className="flex flex-col items-center px-4 py-10 text-center">
     <span className="mb-4 grid size-16 place-items-center rounded-t-3xl rounded-b-lg border-2 border-dashed border-stitch text-neel-text"><Care name={icon} className="size-8" /></span>
-    <p className="text-lg font-semibold">{title}</p>
+    <Title className="text-lg font-semibold">{title}</Title>
     {children && <div className="mt-1 flex max-w-md flex-col items-center gap-4 text-ink-2">{children}</div>}
   </div>
 );

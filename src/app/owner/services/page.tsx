@@ -1,7 +1,7 @@
 import { removeCategoryAction, saveCategoryAction, saveServiceAction, starterAction, switchServiceAction } from "@/actions/owner";
 import { Care, CARE_NAMES } from "@/components/care";
 import { ActionButton, FormDialog, ToggleAction, type FieldSpec } from "@/components/forms";
-import { Empty, PageHead, Panel } from "@/components/ui";
+import { Badge, Empty, PageHead, Panel } from "@/components/ui";
 import { qtyLabel, rupees } from "@/lib/money";
 import { page } from "@/lib/session";
 import { getCatalog } from "@/server/catalog";
@@ -31,7 +31,7 @@ export default async function Services() {
               <ul className="divide-y divide-line">
                 {c.services.map((s) => (
                   <li key={s.id} className="flex items-center gap-3 py-3">
-                    <div className={`min-w-0 grow ${s.active ? "" : "opacity-60"}`}><p className="font-medium">{s.name}</p><p className="num text-[0.95rem] text-ink-2">{rupees(s.price)} per {s.unit}, {s.hours} hours{s.minQty > 1 && `, from ${qtyLabel(s.minQty, s.unit)}`}</p></div>
+                    <div className="min-w-0 grow"><p className="font-medium">{s.name}{!s.active && <Badge tone="grey" className="ml-2">Not offered</Badge>}</p><p className="num text-[0.95rem] text-ink-2">{rupees(s.price)} per {s.unit}, {s.hours} hours{s.minQty > 1 && `, from ${qtyLabel(s.minQty, s.unit)}`}</p></div>
                     <FormDialog look="ghost" button="Change" title={`Change ${s.name}`} wide action={saveServiceAction as never} hidden={{ id: s.id }} submit="Save" success="Service saved" fields={fields} values={{ name: s.name, category: s.categoryId, description: s.description, unit: s.unit, price: s.price, minKg: s.unit === "kg" ? s.minQty : 1000, minPieces: s.unit === "piece" ? s.minQty : 1, hours: s.hours }} />
                     <ToggleAction on={s.active} label={`Offer ${s.name}`} action={switchServiceAction.bind(null, s.id)} />
                   </li>

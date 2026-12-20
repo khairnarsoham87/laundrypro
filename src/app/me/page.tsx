@@ -15,7 +15,7 @@ export default async function Me() {
   return (
     <div className="mx-auto max-w-3xl">
       <PageHead title="My account"><form action={logoutAction}><Button type="submit" look="line">Log out</Button></form></PageHead>
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         <Panel title="Profile">
           <p className="num mb-4 text-ink-2">{ROLE[user.role]}, {user.phone}. The mobile number is your login and stays the same.</p>
           <SpecForm action={profileAction} submit="Save profile" success="Profile saved" values={{ name: user.name, email: user.email }} fields={[{ name: "name", label: "Full name", half: true, autoComplete: "name" }, { name: "email", label: "Email", type: "email", half: true, optional: true, autoComplete: "email" }]} />

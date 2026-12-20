@@ -87,10 +87,10 @@ export default async function Dashboard() {
           <div className="mb-3 flex items-end justify-between gap-3"><div><h3 className="font-medium text-ink-2">New orders</h3><p className="num wide text-3xl font-semibold">{r.now.orders}</p></div><p className="text-[0.95rem]"><Change now={r.now.orders} before={r.previous.orders} /></p></div>
           <TrendChart label="New orders" data={r.series.map((x) => ({ day: x.day, value: x.orders }))} />
         </Panel>
-        <Panel title="Best selling services" action={<Link className="text-neel-text hover:underline" href="/owner/reports">Full report</Link>}>
+        <Panel title="Best selling services" action={<Link className="link" href="/owner/reports">Full report</Link>}>
           <BarList empty="No orders in this period." rows={r.top.slice(0, 6).map((t) => ({ label: t.name, value: t.amount, text: rupees(t.amount), note: qtyLabel(t.qty, t.unit) }))} />
         </Panel>
-        <Panel title="Delivery staff" action={<Link className="text-neel-text hover:underline" href="/owner/staff">See all</Link>}>
+        <Panel title="Delivery staff" action={<Link className="link" href="/owner/staff">See all</Link>}>
           {r.team.length ? <ul className="divide-y divide-line">{r.team.filter((t) => t.active).slice(0, 6).map((t) => <li key={t.id}><Link href={`/owner/staff/${t.id}`} className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 hover:bg-steam"><span><span className="block font-medium">{t.name}</span><span className="num text-[0.95rem] text-ink-2">{t.trips} trips done{t.rating !== null && `, rated ${t.rating.toFixed(1)}`}</span></span><Badge tone={!t.available ? "grey" : t.open ? "neel" : "green"}>{!t.available ? "Off duty" : t.open ? `${t.open} open` : "Free"}</Badge></Link></li>)}</ul>
             : <Empty icon="scooter" title="No delivery staff yet"><ButtonLink look="soft" href="/owner/staff">Add a person</ButtonLink></Empty>}
         </Panel>

@@ -7,7 +7,7 @@ export const Tabs = ({ tabs, now, label }: { tabs: { key: string; label: string;
   <nav aria-label={label} className="scroll-hide -mx-4 mb-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0">
     {tabs.map((t) => (
       <Link key={t.key} href={t.href} scroll={false} aria-current={t.key === now ? "page" : undefined} className="flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-ink-2 transition-colors hover:bg-steam aria-[current=page]:bg-ink aria-[current=page]:text-linen">
-        {t.label}{t.n !== undefined && <span className="num narrow opacity-80">{t.n}</span>}
+        {t.label}{t.n !== undefined && <span className="num narrow">{t.n}</span>}
       </Link>
     ))}
   </nav>

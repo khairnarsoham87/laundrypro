@@ -32,7 +32,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
         </Panel>
         {r.series.length > 1 && <><Panel title="Money collected each day"><TrendChart money label="Money collected" data={r.series.map((x) => ({ day: x.day, value: x.revenue }))} /></Panel><Panel title="New orders each day"><TrendChart label="New orders" data={r.series.map((x) => ({ day: x.day, value: x.orders }))} /></Panel></>}
         <Panel title="Services by value"><BarList empty="No orders in this period." rows={r.top.map((t) => ({ label: t.name, value: t.amount, text: rupees(t.amount), note: qtyLabel(t.qty, t.unit) }))} /></Panel>
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5">
           <Panel title="How people paid"><BarList empty="No payments in this period." rows={r.methods.sort((a, b) => b.net - a.net).map((m) => ({ label: METHOD[m.method], value: m.net, text: rupees(m.net) }))} /></Panel>
           <Panel title="Expenses by type"><BarList empty="No expenses in this period." rows={r.byExpense.map((e) => ({ label: e.name, value: e.amount, text: rupees(e.amount) }))} /></Panel>
         </div>

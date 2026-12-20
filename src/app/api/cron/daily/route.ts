@@ -7,7 +7,7 @@ import { dailyJob } from "@/server/daily";
 import { fillDemo } from "@/server/demo";
 import { sendPush } from "@/server/push";
 
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 /** The host calls this once a day with the CRON_SECRET. Nobody else can. */
 export async function GET(req: Request) {

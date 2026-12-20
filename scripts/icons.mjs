@@ -20,5 +20,10 @@ await Promise.all([
   shot("src/app/apple-icon.png", 180, `<div style="position:relative;width:180px;height:180px;background:${water}">${mark(180, 104)}</div>`),
   shot("src/app/icon.png", 64, `<div style="position:relative;width:64px;height:64px;border-radius:14px;background:${water}">${mark(64, 46)}</div>`),
   shot("public/icons/badge.png", 96, `<div style="position:relative;width:96px;height:96px">${mark(96, 88)}</div>`),
+  // Android app. The launcher cuts the foreground to its own shape, so the mark stays inside the middle.
+  shot("android/app/src/main/res/drawable-xxxhdpi/ic_foreground.png", 432, `<div style="position:relative;width:432px;height:432px">${mark(432, 200)}</div>`),
+  shot("android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", 192, tile(192, "22%", "16%")),
+  shot("android/app/src/main/res/drawable-xxxhdpi/splash.png", 640, `<div style="position:relative;width:640px;height:640px">${mark(640, 300)}</div>`),
+  shot("android/app/src/main/res/drawable-xxxhdpi/badge.png", 96, `<div style="position:relative;width:96px;height:96px">${mark(96, 88)}</div>`),
 ]);
 await browser.close();

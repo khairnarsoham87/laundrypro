@@ -29,7 +29,7 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
   return (
     <div className="mx-auto max-w-2xl">
       <PageHead back={{ href: open ? "/rider" : "/rider/history", label: open ? "today" : "history" }} title={pickup ? "Pickup" : "Delivery"}><Badge tone={t.status === "done" ? "green" : t.status === "rejected" ? "red" : t.status === "cancelled" ? "grey" : "neel"}>{TASK_LABEL[t.status]}</Badge>{o.express && <Badge tone="marigold">Express</Badge>}</PageHead>
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         <Panel title={contact ? f.customer.name : o.number}>
           {open && <><p className="text-lg">{o.address.line1}</p><p className="text-ink-2">{o.address.landmark && `${o.address.landmark}, `}{o.address.city} {o.address.pincode}</p></>}
           {contact && <div className="mt-4 flex flex-wrap gap-2"><a className={buttonClass("soft")} target="_blank" rel="noreferrer" href={mapLink(o.address)}>Navigate</a><a className={buttonClass("soft")} href={`tel:${f.customer.phone}`}>Call</a><a className={buttonClass("soft")} target="_blank" rel="noreferrer" href={`https://wa.me/91${f.customer.phone.replace(/\D/g, "").slice(-10)}`}>WhatsApp</a></div>}

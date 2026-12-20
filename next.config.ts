@@ -1,6 +1,9 @@
+import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Decided when the site is built, because a hosted page cannot look inside the public folder.
+  env: { HAS_APK: existsSync("public/download/laundrypro.apk") ? "1" : "" },
   // These load files from their own folders at run time, so they must not be bundled.
   serverExternalPackages: ["@electric-sql/pglite", "pg", "pdfkit", "exceljs", "web-push"],
   outputFileTracingIncludes: {

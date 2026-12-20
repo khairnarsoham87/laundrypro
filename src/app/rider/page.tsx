@@ -40,7 +40,7 @@ export default async function Today() {
         {mine.length ? (
           <ol className="grid gap-4 lg:grid-cols-2">{mine.map((t) => (
             <li key={t.t.id} className="sheet p-5">{head(t)}
-              <p className="mt-2"><Link href={`/rider/tasks/${t.t.id}`} className="font-semibold text-neel-text hover:underline">{t.customer}</Link> <span className="num text-ink-2">{t.number}</span></p>{place(t)}
+              <p className="mt-2"><Link href={`/rider/tasks/${t.t.id}`} className="font-semibold link">{t.customer}</Link> <span className="num text-ink-2">{t.number}</span></p>{place(t)}
               <div className="mt-4 flex flex-wrap gap-2">
                 {t.t.status === "accepted" ? <ActionButton action={startTripAction.bind(null, t.t.id)} success="Trip started. The customer is told." go={`/rider/tasks/${t.t.id}`}>Start trip</ActionButton> : <ButtonLink href={`/rider/tasks/${t.t.id}`}>{t.t.kind === "pickup" ? "Finish pickup" : "Finish delivery"}</ButtonLink>}
                 <a className={buttonClass("soft")} target="_blank" rel="noreferrer" href={mapLink(t.address)}>Navigate</a><a className={buttonClass("soft")} href={`tel:${t.phone}`}>Call</a>

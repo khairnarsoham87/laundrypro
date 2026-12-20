@@ -41,7 +41,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_23rem]">
         <div className="order-2 grid min-w-0 gap-5 lg:order-1">
-          <Panel title="Bill" action={o.status !== "cancelled" && <a className="inline-flex min-h-11 items-center text-neel-text hover:underline" href={`/api/invoice/${o.id}`}>{o.weighed ? "Download invoice" : "Download estimate"}</a>}>
+          <Panel title="Bill" action={o.status !== "cancelled" && <a className="inline-flex min-h-11 items-center link" href={`/api/invoice/${o.id}`}>{o.weighed ? "Download invoice" : "Download estimate"}</a>}>
             <ItemsBill order={o} items={f.items} />
             {refund > 0 && o.status !== "cancelled" && <Note tone="marigold" className="mt-3">You paid {rupees(refund)} more than the final bill. We will send it back.</Note>}
           </Panel>

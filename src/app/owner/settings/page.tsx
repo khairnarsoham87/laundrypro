@@ -25,7 +25,7 @@ export default async function SettingsPage() {
         <Panel title="Business"><SpecForm {...save} fields={BUSINESS} values={s as never} /></Panel>
         <Panel title="Money"><SpecForm {...save} fields={MONEY} values={s as never} /></Panel>
         <Panel title="Hours"><HoursForm slots={s.slots} closedDays={s.closedDays} /></Panel>
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5">
           <Panel title="Delivery"><SpecForm {...save} fields={AREA} values={{ autoAssign: s.autoAssign, pincodeText: s.pincodes.join(", ") }} /></Panel>
           <Panel title="Rewards"><SpecForm {...save} fields={REWARDS} values={s as never} /></Panel>
         </div>

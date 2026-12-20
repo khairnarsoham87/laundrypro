@@ -21,7 +21,7 @@ export default async function Earnings() {
           </div>
           <Panel title="Earned in the last 14 days"><TrendChart money label="Earned" data={st.series.map((d) => ({ day: d.day, value: d.earned }))} /></Panel>
         </div>
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5">
           <Panel title="Performance"><Pairs rows={[["Today", `${rupees(st.today.earned)}, ${st.today.pickups + st.today.deliveries} trips`], ["This month", `${rupees(st.month.earned)}, ${st.month.trips} trips`], ["All time", `${rupees(b.earned)}, ${st.done} trips`], ["Customer rating", st.rating === null ? "None yet" : `${st.rating.toFixed(1)} from ${st.ratings}`], st.acceptRate !== null && ["Trips accepted", `${st.acceptRate}%`]]} /></Panel>
           <Panel title="Money records">{ledger.length ? <ul className="divide-y divide-line">{ledger.map((l) => <li key={l.id} className="flex items-baseline justify-between gap-3 py-2"><span>{l.kind === "handover" ? "You gave cash" : "Paid to you"}<span className="num block text-[0.95rem] text-ink-2">{fmtStamp(l.createdAt)}{l.note && `, ${l.note}`}</span></span><span className="num font-semibold">{rupees(l.amount)}</span></li>)}</ul> : <p className="text-ink-2">Payments and cash handed over are listed here.</p>}</Panel>
         </div>

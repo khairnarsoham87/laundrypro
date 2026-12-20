@@ -22,7 +22,7 @@ export default async function Customers({ searchParams }: { searchParams: Promis
           <Table label="Customers" head={["Name", "Last order", { label: "Orders", right: true }, { label: "Spent", right: true }, { label: "Points", right: true }]}>
             {r.rows.map((c) => (
               <tr key={c.id} className="hover:bg-sheet-2/60">
-                <Td><Link href={`/owner/customers/${c.id}`} className="font-semibold text-neel-text hover:underline">{c.name}</Link>{!c.active && <Badge tone="red" className="ml-2">Blocked</Badge>}<span className="num block text-[0.95rem] text-ink-2">{c.phone}</span></Td>
+                <Td><Link href={`/owner/customers/${c.id}`} className="font-semibold link">{c.name}</Link>{!c.active && <Badge tone="red" className="ml-2">Blocked</Badge>}<span className="num block text-[0.95rem] text-ink-2">{c.phone}</span></Td>
                 <Td className="num">{c.last ? fmtDate(c.last) : <span className="text-ink-2">None yet</span>}</Td><Td right>{c.orders}</Td><Td right className="font-semibold">{rupees(c.spent)}</Td><Td right>{c.points}</Td>
               </tr>
             ))}

@@ -105,6 +105,8 @@
   /* The laundry tag: a punched hole, a cut corner on each side, and a stitched edge. */
   .tag { position: relative; background: var(--sheet); color: var(--ink); border-radius: 1.75rem 1.75rem 0.5rem 0.5rem; box-shadow: var(--shadow-lift); }
   .tag::before { content: ""; position: absolute; inset: 0.6rem; border: 2px dashed var(--stitch); border-radius: 1.25rem 1.25rem 0.25rem 0.25rem; pointer-events: none; opacity: 0.8; }
+  .link { color: var(--neel-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  .link:hover { text-decoration-thickness: 2px; }
   .tag-hole { width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--linen); box-shadow: inset 0 2px 4px rgb(var(--shade) / 0.35), 0 0 0 3px var(--steam); }
 
   .neel-water { background: radial-gradient(120% 90% at 85% 0%, #3e63f2 0%, transparent 60%), radial-gradient(90% 80% at 0% 100%, #0c1a5c 0%, transparent 65%), #1a35a3; color: #fff; }
