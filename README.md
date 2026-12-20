@@ -78,7 +78,7 @@ that nobody uses. A business that trades should use paid plans.
 
 ## Android app
 
-The app in the `android` folder opens your website full screen, with its own icon and notifications.
+The app in the `android` folder opens your website full screen, with its own icon and notifications. It needs Android 7 or newer.
 
 1. On GitHub, open **Actions**, choose **Android app**, and run it with your website's address.
 2. Download the unsigned file from the `android-build` branch.
